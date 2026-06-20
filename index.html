@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Sunshine's CGL Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFF8EC;
+  --paper-soft:#FFF1DC;
+  --ink:#1A1A2E;
+  --ink-soft:#4A4A63;
+  --sunrise:#FF7A45;
+  --sunrise-soft:#FFE3D3;
+  --gold:#FFC857;
+  --gold-soft:#FFF1CC;
+  --dusk:#4A6FA5;
+  --dusk-soft:#E3EAF3;
+  --green:#2D9D78;
+  --green-soft:#DCF0E8;
+  --line:rgba(26,26,46,0.1);
+  --shadow:0 2px 12px rgba(26,26,46,0.06);
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.app{max-width:1100px;margin:0 auto;padding:0 20px 60px;}
+
+/* ---------- HERO / HORIZON ---------- */
+.hero{
+  position:relative;
+  padding:28px 0 18px;
+}
+.hero-top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:18px;gap:12px;flex-wrap:wrap;
+}
+.brand{display:flex;flex-direction:column;gap:2px;}
+.brand .eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--sunrise);font-weight:700;
+}
+.brand h1{
+  font-family:'Fraunces',serif;
+  font-size:clamp(28px,4vw,40px);
+  font-weight:600;margin:0;line-height:1.05;
+  letter-spacing:-0.01em;
+}
+.countdown{
+  text-align:right;
+  font-family:'JetBrains Mono',monospace;
+}
+.countdown .num{
+  font-size:clamp(32px,5vw,46px);
+  font-weight:700;color:var(--sunrise);line-height:1;
+}
+.countdown .label{
+  font-size:11px;color:var(--ink-soft);letter-spacing:0.08em;
+  text-transform:uppercase;margin-top:2px;
+}
+
+.horizon-wrap{
+  position:relative;
+  height:150px;
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:linear-gradient(180deg, #FFE9D6 0%, #FFF8EC 55%, var(--paper-soft) 100%);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+.horizon-line{
+  position:absolute;left:0;right:0;bottom:38%;
+  height:1px;background:rgba(26,26,46,0.12);
+}
+.horizon-fill{
+  position:absolute;left:0;right:0;bottom:0;top:62%;
+  background:linear-gradient(180deg, rgba(255,122,69,0.08), rgba(255,122,69,0.16));
+}
+.sun{
+  position:absolute;
+  width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #FFE9B0, var(--gold) 55%, var(--sunrise) 100%);
+  box-shadow:0 0 24px 6px rgba(255,166,69,0.45);
+  transition:left 0.8s cubic-bezier(.4,0,.2,1), bottom 0.8s cubic-bezier(.4,0,.2,1);
+  left:6%;
+  bottom:8%;
+}
+.hills{
+  position:absolute;left:0;right:0;bottom:0;height:46%;
+}
+.hill{
+  position:absolute;bottom:0;border-radius:50% 50% 0 0 / 100% 100% 0 0;
+}
+.hill1{width:70%;height:100%;left:-10%;background:rgba(74,111,165,0.18);}
+.hill2{width:80%;height:75%;right:-15%;background:rgba(74,111,165,0.28);}
+
+.goal-row{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:14px;gap:14px;flex-wrap:wrap;
+}
+.goal-text{font-size:13px;color:var(--ink-soft);}
+.goal-text strong{color:var(--ink);font-weight:600;}
+.goal-pct{
+  font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--sunrise);font-size:14px;
+}
+
+/* ---------- TABS ---------- */
+.tabs{
+  display:flex;gap:6px;margin:26px 0 22px;
+  border-bottom:1px solid var(--line);
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  font-family:'Inter',sans-serif;
+  font-size:14px;font-weight:600;
+  color:var(--ink-soft);
+  padding:10px 16px;border:none;background:none;
+  cursor:pointer;position:relative;white-space:nowrap;
+  transition:color 0.2s;
+}
+.tab.active{color:var(--ink);}
+.tab.active::after{
+  content:'';position:absolute;left:14px;right:14px;bottom:-1px;height:2px;
+  background:var(--sunrise);border-radius:2px;
+}
+.tab:hover{color:var(--ink);}
+
+.panel{display:none;}
+.panel.active{display:block;animation:fadeIn 0.3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+/* ---------- CARDS / GRID ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.grid.two{grid-template-columns:repeat(2,1fr);}
+@media (max-width:760px){.grid,.grid.two{grid-template-columns:1fr;}}
+
+.card{
+  background:white;border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow);
+}
+.card h3{
+  font-family:'Fraunces',serif;font-size:17px;font-weight:600;margin:0 0 14px;
+  display:flex;align-items:center;gap:8px;
+}
+.stat-card{text-align:left;}
+.stat-num{
+  font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:700;
+  line-height:1;margin-bottom:4px;
+}
+.stat-label{font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.06em;}
+.stat-card.streak .stat-num{color:var(--sunrise);}
+.stat-card.hours .stat-num{color:var(--dusk);}
+.stat-card.tests .stat-num{color:var(--green);}
+
+/* ---------- LOG TODAY ---------- */
+.log-form{display:flex;flex-direction:column;gap:12px;}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.field label{
+  display:block;font-size:12px;color:var(--ink-soft);margin-bottom:5px;
+  font-weight:600;text-transform:uppercase;letter-spacing:0.04em;
+}
+.field select,.field input{
+  width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+  font-family:'Inter',sans-serif;font-size:14px;background:var(--paper-soft);
+  color:var(--ink);
+}
+.field select:focus,.field input:focus{outline:2px solid var(--sunrise);outline-offset:1px;}
+.btn{
+  font-family:'Inter',sans-serif;font-weight:700;font-size:14px;
+  padding:11px 20px;border-radius:10px;border:none;cursor:pointer;
+  transition:transform 0.15s, box-shadow 0.15s;
+}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:var(--sunrise);color:white;box-shadow:0 4px 12px rgba(255,122,69,0.3);}
+.btn-primary:hover{box-shadow:0 6px 16px rgba(255,122,69,0.4);}
+.btn-ghost{background:var(--paper-soft);color:var(--ink);border:1px solid var(--line);}
+
+/* ---------- TOPIC LIST ---------- */
+.topic-list{display:flex;flex-direction:column;gap:8px;}
+.topic-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:10px;background:var(--paper-soft);
+}
+.topic-item.weak{background:var(--sunrise-soft);}
+.topic-name{font-size:13px;font-weight:600;}
+.topic-bar-wrap{flex:1;height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 10px;}
+.topic-bar{height:100%;background:var(--green);border-radius:4px;transition:width 0.5s;}
+.topic-item.weak .topic-bar{background:var(--sunrise);}
+.topic-pct{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;min-width:32px;text-align:right;}
+
+/* ---------- QUIZ ---------- */
+.quiz-setup{display:flex;flex-direction:column;gap:16px;}
+.chip-row{display:flex;gap:10px;flex-wrap:wrap;}
+.chip{
+  padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);
+  background:white;font-size:13px;font-weight:600;cursor:pointer;
+  transition:all 0.15s;
+}
+.chip.selected{background:var(--sunrise);color:white;border-color:var(--sunrise);}
+
+.quiz-active{display:none;}
+.quiz-active.show{display:block;}
+.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.quiz-timer{
+  font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--sunrise);
+}
+.quiz-progress{font-size:13px;color:var(--ink-soft);}
+.question-card{
+  background:white;border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;box-shadow:var(--shadow);margin-bottom:16px;
+}
+.question-text{font-size:17px;font-weight:600;margin-bottom:18px;line-height:1.4;}
+.option{
+  display:block;width:100%;text-align:left;padding:13px 16px;margin-bottom:10px;
+  border:1.5px solid var(--line);border-radius:10px;background:var(--paper-soft);
+  font-family:'Inter',sans-serif;font-size:14px;cursor:pointer;transition:all 0.15s;
+}
+.option:hover{border-color:var(--dusk);}
+.option.selected{border-color:var(--dusk);background:var(--dusk-soft);}
+.option.correct{border-color:var(--green);background:var(--green-soft);}
+.option.incorrect{border-color:var(--sunrise);background:var(--sunrise-soft);}
+.quiz-nav{display:flex;justify-content:space-between;gap:10px;}
+.quiz-result{text-align:center;padding:30px 20px;}
+.quiz-result .score-big{
+  font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:700;color:var(--sunrise);
+}
+
+/* ---------- TIMER ---------- */
+.timer-wrap{text-align:center;padding:30px 20px;}
+.timer-circle{
+  width:240px;height:240px;border-radius:50%;margin:0 auto 24px;
+  display:flex;align-items:center;justify-content:center;
+  background:conic-gradient(var(--sunrise) calc(var(--prog,0)*1%), var(--paper-soft) 0);
+  position:relative;
+}
+.timer-circle::before{
+  content:'';position:absolute;width:206px;height:206px;border-radius:50%;background:var(--paper);
+}
+.timer-display{
+  font-family:'JetBrains Mono',monospace;font-size:44px;font-weight:700;position:relative;z-index:1;
+}
+.timer-mode-label{
+  position:absolute;bottom:36%;left:50%;transform:translateX(-50%);
+  font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-soft);z-index:1;
+}
+.timer-controls{display:flex;gap:10px;justify-content:center;margin-top:6px;flex-wrap:wrap;}
+.timer-presets{display:flex;gap:8px;justify-content:center;margin-bottom:20px;flex-wrap:wrap;}
+
+/* ---------- NOTES / MESSAGE ---------- */
+.note-banner{
+  background:linear-gradient(135deg, var(--gold-soft), var(--sunrise-soft));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;margin-top:18px;display:none;
+}
+.note-banner.show{display:block;animation:fadeIn 0.5s ease;}
+.note-banner .eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--sunrise);font-weight:700;margin-bottom:8px;
+}
+.note-banner p{
+  font-family:'Fraunces',serif;font-size:18px;line-height:1.5;margin:0;color:var(--ink);
+}
+
+.quote-strip{
+  font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--ink-soft);
+  text-align:center;padding:16px 0;border-top:1px solid var(--line);margin-top:30px;
+}
+
+/* scrollbar tidy */
+::-webkit-scrollbar{height:6px;width:6px;}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px;}
+
+@media (max-width:600px){
+  .row-2{grid-template-columns:1fr;}
+  .countdown{text-align:left;}
+  .hero-top{flex-direction:row;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <span class="eyebrow">For Neetu</span>
+        <h1>Sunshine's CGL Prep</h1>
+      </div>
+      <div class="countdown">
+        <div class="num" id="countdownNum">--</div>
+        <div class="label" id="countdownLabel">days to exam</div>
+      </div>
+    </div>
+
+    <div class="horizon-wrap">
+      <div class="hills">
+        <div class="hill hill1"></div>
+        <div class="hill hill2"></div>
+      </div>
+      <div class="horizon-line"></div>
+      <div class="horizon-fill"></div>
+      <div class="sun" id="sunEl"></div>
+    </div>
+
+    <div class="goal-row">
+      <div class="goal-text">Today's target: <strong id="goalHoursText">3 hrs</strong> · logged <strong id="loggedHoursText">0 hrs</strong></div>
+      <div class="goal-pct" id="goalPct">0%</div>
+    </div>
+
+    <div class="note-banner" id="noteBanner">
+      <div class="eyebrow">From him, unlocked today</div>
+      <p id="noteText"></p>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="quiz">Practice Quiz</button>
+    <button class="tab" data-tab="timer">Focus Timer</button>
+    <button class="tab" data-tab="log">Log Study</button>
+  </div>
+
+  <!-- DASHBOARD PANEL -->
+  <div class="panel active" id="panel-dashboard">
+    <div class="grid">
+      <div class="card stat-card streak">
+        <div class="stat-num" id="streakNum">0</div>
+        <div class="stat-label">Day streak</div>
+      </div>
+      <div class="card stat-card hours">
+        <div class="stat-num" id="totalHoursNum">0</div>
+        <div class="stat-label">Total hours logged</div>
+      </div>
+      <div class="card stat-card tests">
+        <div class="stat-num" id="avgScoreNum">--</div>
+        <div class="stat-label">Avg quiz score</div>
+      </div>
+    </div>
+
+    <div class="grid two" style="margin-top:16px;">
+      <div class="card">
+        <h3>📊 Section strength</h3>
+        <div class="topic-list" id="topicList"></div>
+      </div>
+      <div class="card">
+        <h3>🗒️ Recent activity</h3>
+        <div class="topic-list" id="activityList">
+          <div class="topic-item"><span class="topic-name" style="color:var(--ink-soft);">Nothing logged yet — start with today's study log.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ PANEL -->
+  <div class="panel" id="panel-quiz">
+    <div class="card quiz-setup" id="quizSetup">
+      <h3>🎯 Start a practice quiz</h3>
+      <div>
+        <div class="field"><label>Section</label></div>
+        <div class="chip-row" id="sectionChips"></div>
+      </div>
+      <div>
+        <div class="field"><label>Number of questions</label></div>
+        <div class="chip-row" id="countChips">
+          <button class="chip selected" data-count="5">5</button>
+          <button class="chip" data-count="10">10</button>
+          <button class="chip" data-count="15">15</button>
+          <button class="chip" data-count="all">All</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="startQuizBtn" style="align-self:flex-start;">Start quiz</button>
+    </div>
+
+    <div class="card" id="importCard" style="margin-top:16px;">
+      <h3>📥 Add your own questions</h3>
+      <p style="font-size:13px;color:var(--ink-soft);margin-top:-6px;margin-bottom:14px;">
+        Paste real previous-year questions here (e.g. from her coaching material or official papers). One question per line, this format:
+      </p>
+      <p style="font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--paper-soft);padding:10px 12px;border-radius:8px;margin-bottom:14px;line-height:1.6;">
+        Question text | Option A | Option B | Option C | Option D | correct letter (A/B/C/D)
+      </p>
+      <div class="field" style="margin-bottom:12px;">
+        <label>Add to section</label>
+        <select id="importSection"></select>
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label>Paste questions (one per line)</label>
+        <textarea id="importTextarea" rows="6" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:'Inter',sans-serif;font-size:13px;background:var(--paper-soft);color:var(--ink);resize:vertical;" placeholder="What is the capital of France? | Paris | Berlin | Rome | Madrid | A"></textarea>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="importBtn">Add questions</button>
+        <span id="importStatus" style="font-size:13px;color:var(--ink-soft);"></span>
+      </div>
+      <p style="font-size:12px;color:var(--ink-soft);margin-top:14px;margin-bottom:0;">
+        Imported questions are saved on this device and added permanently to that section's quiz pool — they'll show up mixed in with the built-in practice questions every time she takes a quiz.
+      </p>
+    </div>
+
+    <div class="quiz-active" id="quizActive">
+      <div class="quiz-header">
+        <div class="quiz-progress" id="quizProgress">Question 1 of 5</div>
+        <div class="quiz-timer" id="quizTimer">00:00</div>
+      </div>
+      <div class="question-card">
+        <div class="question-text" id="questionText"></div>
+        <div id="optionsWrap"></div>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" id="quitQuizBtn">Quit</button>
+        <button class="btn btn-primary" id="nextQuestionBtn">Next →</button>
+      </div>
+    </div>
+
+    <div class="quiz-active" id="quizResult">
+      <div class="card quiz-result">
+        <div style="font-family:'Fraunces',serif;font-size:15px;color:var(--ink-soft);margin-bottom:6px;">Quiz complete</div>
+        <div class="score-big" id="finalScore">0/0</div>
+        <div style="margin:8px 0 22px;color:var(--ink-soft);font-size:14px;" id="resultMsg"></div>
+        <button class="btn btn-primary" id="retryQuizBtn">Try another quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMER PANEL -->
+  <div class="panel" id="panel-timer">
+    <div class="card timer-wrap">
+      <h3 style="justify-content:center;">⏱️ Focus session</h3>
+      <div class="timer-presets" id="timerPresets">
+        <button class="chip selected" data-mins="25">25 min focus</button>
+        <button class="chip" data-mins="5">5 min break</button>
+        <button class="chip" data-mins="45">45 min focus</button>
+      </div>
+      <div class="timer-circle" id="timerCircle" style="--prog:0;">
+        <div class="timer-mode-label" id="timerModeLabel">FOCUS</div>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+      </div>
+      <div class="timer-controls">
+        <button class="btn btn-primary" id="timerStartBtn">Start</button>
+        <button class="btn btn-ghost" id="timerResetBtn">Reset</button>
+      </div>
+      <p style="color:var(--ink-soft);font-size:13px;margin-top:18px;">Completed focus sessions get added to today's logged hours automatically.</p>
+    </div>
+  </div>
+
+  <!-- LOG PANEL -->
+  <div class="panel" id="panel-log">
+    <div class="card">
+      <h3>✍️ Log today's study</h3>
+      <div class="log-form">
+        <div class="row-2">
+          <div class="field">
+            <label>Hours studied today</label>
+            <input type="number" id="logHours" min="0" max="16" step="0.5" placeholder="e.g. 2.5">
+          </div>
+          <div class="field">
+            <label>Primary topic</label>
+            <select id="logTopic"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Notes (optional)</label>
+          <input type="text" id="logNotes" placeholder="What did you cover today?">
+        </div>
+        <button class="btn btn-primary" id="saveLogBtn" style="align-self:flex-start;">Save today's log</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-strip" id="quoteStrip"></div>
+</div>
+
+<script>
+// ============================================================
+// SUNSHINE'S CGL PREP — app logic
+// ============================================================
+
+// ---------- CONFIG ----------
+const EXAM_DATE = new Date('2026-08-09T00:00:00'); // tentative — edit this line when the real date is announced
+const DAILY_GOAL_HOURS = 3;
+
+const SECTIONS = ['Quant', 'Reasoning', 'English', 'GK / GS'];
+
+const TOPICS = {
+  'Quant': ['Algebra', 'Geometry', 'Number System', 'Mensuration', 'Trigonometry', 'Data Interpretation'],
+  'Reasoning': ['Analogy', 'Series', 'Coding-Decoding', 'Blood Relations', 'Puzzles', 'Non-Verbal'],
+  'English': ['Grammar', 'Vocabulary', 'Reading Comprehension', 'Cloze Test', 'Para Jumbles'],
+  'GK / GS': ['History', 'Geography', 'Polity', 'Economy', 'Science', 'Current Affairs']
+};
+
+const NOTES_FROM_HIM = [
+  "Every hour you put in today is one step closer to the post you deserve. So proud of you, sunshine.",
+  "You don't have to be perfect today. You just have to show up — and you did. That's enough.",
+  "I know this is hard. I know you're tired. I just want you to know I see how hard you're working.",
+  "Whatever the result, you're already the most determined person I know.",
+  "Take a breath. Drink water. You're doing better than you think you are.",
+  "I'm not going anywhere. Keep going — I've got you.",
+  "Some day you'll look back at these months and be proud of every single one of them.",
+  "You make hard work look like discipline, not desperation. That's rare.",
+  "If today felt heavy, that's okay. Tomorrow is a fresh sunrise — literally, look up top.",
+  "This app exists because I believe in you more than I know how to say out loud."
+];
+
+const QUIZ_BANK = {
+  'Quant': [
+    {q:"What is the value of 15% of 240?", o:["36","32","40","42"], a:0},
+    {q:"If the ratio of two numbers is 3:5 and their sum is 64, find the smaller number.", o:["20","24","28","30"], a:1},
+    {q:"A train 150m long crosses a pole in 10 seconds. What is its speed in km/hr?", o:["45","54","60","50"], a:1},
+    {q:"Find the compound interest on ₹8000 at 10% per annum for 2 years.", o:["₹1600","₹1680","₹1760","₹1800"], a:1},
+    {q:"The average of 5 numbers is 18. If one number is excluded, the average becomes 16. Find the excluded number.", o:["24","26","22","28"], a:0},
+    {q:"What is the LCM of 12, 18, and 24?", o:["72","36","48","144"], a:0},
+    {q:"A man sells an article at 20% profit. If the cost price is ₹500, find the selling price.", o:["₹560","₹600","₹620","₹580"], a:1},
+    {q:"Find the area of a triangle with base 12cm and height 8cm.", o:["96 cm²","48 cm²","60 cm²","36 cm²"], a:1},
+    {q:"What is √(169) + √(196)?", o:["27","26","25","28"], a:0},
+    {q:"If x + 1/x = 5, find the value of x² + 1/x².", o:["23","25","21","27"], a:0},
+    {q:"A sum of money doubles itself in 8 years at simple interest. Find the rate of interest.", o:["10%","12.5%","15%","8%"], a:1},
+    {q:"Find the HCF of 36 and 60.", o:["6","12","18","9"], a:1},
+    {q:"A shopkeeper marks an item 40% above cost price and gives a 10% discount. Find his profit percent.", o:["26%","28%","30%","32%"], a:0},
+    {q:"Two pipes can fill a tank in 12 and 15 minutes respectively. How long will both take together?", o:["6 min 40 sec","6 min 30 sec","7 min","6 min"], a:0},
+    {q:"If the perimeter of a square is 64 cm, find its area.", o:["256 cm²","225 cm²","240 cm²","264 cm²"], a:0},
+    {q:"A and B can do a piece of work in 18 and 24 days respectively. Working together, how many days will they take?", o:["10 2/7 days","12 days","10 days","11 days"], a:0},
+    {q:"Find the value of 0.25 × 0.04 ÷ 0.02.", o:["0.5","0.05","5","0.005"], a:0},
+    {q:"The simple interest on a sum for 3 years at 8% per annum is ₹960. Find the principal.", o:["₹3500","₹4000","₹4500","₹5000"], a:1},
+    {q:"A boat travels 24 km downstream in 2 hours and returns in 3 hours. Find the speed of the boat in still water.", o:["5 km/hr","6 km/hr","7 km/hr","8 km/hr"], a:1},
+    {q:"What is 7/8 expressed as a percentage?", o:["85%","87.5%","82.5%","90%"], a:1},
+    {q:"If the radius of a circle is doubled, by what factor does its area increase?", o:["2","3","4","8"], a:2},
+    {q:"A retailer buys 20 pens for ₹10 each and sells them for ₹14 each. Find the profit percent.", o:["35%","40%","45%","30%"], a:1},
+    {q:"Find the next number: 1, 4, 9, 16, 25, ?", o:["30","32","36","49"], a:2},
+    {q:"The ages of A and B are in ratio 4:5. After 6 years, the ratio becomes 6:7. Find A's present age.", o:["10","12","14","16"], a:1},
+    {q:"What is the value of (3² + 4²) ÷ 5?", o:["3","4","5","6"], a:2},
+    {q:"A car covers a distance of 360 km in 6 hours. What is its speed in m/s?", o:["16.67 m/s","18 m/s","20 m/s","15 m/s"], a:0},
+    {q:"Find the volume of a cube with side 5 cm.", o:["100 cm³","125 cm³","150 cm³","75 cm³"], a:1},
+    {q:"By selling 12 articles, a trader gains the cost price of 2 articles. Find his profit percent.", o:["15%","16.67%","20%","18%"], a:1},
+    {q:"What is the median of 4, 8, 6, 2, 10, 12?", o:["6","7","8","9"], a:1},
+    {q:"If 5 men or 8 women can do a job in 12 days, how many days will 10 men and 8 women take?", o:["3 days","4 days","5 days","6 days"], a:0},
+    {q:"A sum amounts to ₹6,600 in 3 years and ₹7,200 in 5 years at simple interest. Find the principal.", o:["₹5,400","₹5,600","₹5,800","₹6,000"], a:2},
+    {q:"What is the value of sin 30° + cos 60°?", o:["1","0.5","1.5","2"], a:0},
+    {q:"Find the missing number: 8, 27, 64, 125, ?", o:["196","216","226","256"], a:1},
+    {q:"A is twice as efficient as B. Together they finish a job in 12 days. How long would A alone take?", o:["16 days","18 days","20 days","15 days"], a:0},
+    {q:"If the cost price of 15 articles equals the selling price of 12 articles, find the profit percent.", o:["20%","25%","30%","15%"], a:1},
+    {q:"The diagonal of a square is 10√2 cm. Find its area.", o:["50 cm²","100 cm²","200 cm²","150 cm²"], a:1},
+    {q:"A train travels at 72 km/hr. How many meters does it cover in 1 minute?", o:["1000 m","1100 m","1200 m","1300 m"], a:2},
+    {q:"Two numbers are in ratio 5:7. If their LCM is 105, find the smaller number.", o:["15","20","25","30"], a:0},
+    {q:"What is the compound interest on ₹10,000 for 1 year at 10% compounded half-yearly?", o:["₹1,000","₹1,025","₹1,050","₹1,100"], a:1},
+    {q:"Find the value of (2/3 of 27) + (1/4 of 16).", o:["20","22","24","26"], a:1}
+  ],
+  'Reasoning': [
+    {q:"Find the odd one out: Apple, Mango, Potato, Banana", o:["Apple","Mango","Potato","Banana"], a:2},
+    {q:"If 'BOOK' is coded as 'CPPL', how is 'PAGE' coded?", o:["QBHF","QBHE","RBHF","QCHF"], a:0},
+    {q:"Complete the series: 2, 6, 12, 20, 30, ?", o:["40","42","44","38"], a:1},
+    {q:"Pointing to a photo, a man says, 'She is the daughter of my grandfather's only son.' How is she related to him?", o:["Sister","Cousin","Niece","Daughter"], a:0},
+    {q:"Which word does NOT belong: Triangle, Square, Circle, Length", o:["Triangle","Square","Circle","Length"], a:3},
+    {q:"If South-East becomes North and North-East becomes West, what does South become?", o:["North-West","South-East","East","North-East"], a:0},
+    {q:"Find the next term: AZ, BY, CX, DW, ?", o:["EV","FV","EU","FU"], a:0},
+    {q:"A is taller than B but shorter than C. D is taller than C. Who is the tallest?", o:["A","B","C","D"], a:3},
+    {q:"Find the missing number: 5, 11, 23, 47, ?", o:["94","95","96","93"], a:1},
+    {q:"Statements: All cats are dogs. All dogs are birds. Conclusion: All cats are birds.", o:["True","False","Cannot be determined","None"], a:0},
+    {q:"Find the odd one out: 8, 27, 64, 100, 125", o:["8","27","100","125"], a:2},
+    {q:"If 'FRIEND' is coded as 'HUMJTK', what is the coding pattern based on?", o:["Reverse alphabet","+2,+3,+4,+5,+6,+7 shift","Random","-1 shift"], a:1},
+    {q:"A is the brother of B. B is the sister of C. C is the father of D. How is A related to D?", o:["Uncle","Father","Brother","Grandfather"], a:0},
+    {q:"Find the next term: 3, 9, 27, 81, ?", o:["162","243","324","216"], a:1},
+    {q:"Which number will replace the question mark: 7, 14, 28, 56, ?", o:["100","112","98","110"], a:1},
+    {q:"If 'up' is called 'down', 'left' is called 'right', what would 'right' be called?", o:["Up","Down","Left","Right"], a:2},
+    {q:"Find the odd pair: (4,16), (5,25), (6,35), (7,49)", o:["(4,16)","(5,25)","(6,35)","(7,49)"], a:2},
+    {q:"In a row of children, A is 7th from the left and 12th from the right. How many children are in the row?", o:["18","19","17","20"], a:0},
+    {q:"Which figure completes the analogy: Pen is to Write as Knife is to ?", o:["Sharp","Cut","Blade","Kitchen"], a:1},
+    {q:"Find the missing letters: B_DD_FF_H", o:["C,E,G","A,C,E","D,F,H","C,F,G"], a:0},
+    {q:"If Monday falls on the 1st of a month, what day falls on the 29th?", o:["Sunday","Monday","Tuesday","Saturday"], a:1},
+    {q:"A clock shows 3:15. What is the angle between the hour and minute hand?", o:["0°","7.5°","15°","30°"], a:1},
+    {q:"Statements: Some pens are books. All books are tables. Conclusion: Some pens are tables.", o:["True","False","Cannot be determined","None"], a:0},
+    {q:"Find the next term in the series: Z, X, V, T, ?", o:["S","R","Q","P"], a:1},
+    {q:"If 'WATER' is coded as 'YCVGT', how is 'EARTH' coded?", o:["GCTVJ","GCSVI","GCTUJ","FCTVI"], a:0},
+    {q:"P is the mother of Q. Q is the sister of R. R is the son of S. How is P related to S?", o:["Wife","Sister","Daughter","Mother"], a:0},
+    {q:"Find the odd one out: Circle, Sphere, Cylinder, Square", o:["Circle","Sphere","Cylinder","Square"], a:3},
+    {q:"In a certain code, 'RAIN' is written as 'SBJO'. How is 'SNOW' written?", o:["TOPX","TPOX","TOPW","UOPX"], a:0},
+    {q:"Find the next term: 1, 1, 2, 3, 5, 8, ?", o:["11","12","13","14"], a:2},
+    {q:"Five friends are sitting in a row. A is to the right of B, C is to the left of B but right of D. Who is in the middle?", o:["A","B","C","D"], a:1},
+    {q:"Choose the figure that is different from the rest: Square, Rectangle, Rhombus, Circle", o:["Square","Rectangle","Rhombus","Circle"], a:3},
+    {q:"If '+' means '÷', '÷' means '-', '-' means '×', '×' means '+', evaluate: 10 + 2 - 3", o:["8/3 × 3 = 8","Cannot determine","12","6"], a:3},
+    {q:"Find the missing number in the series: 2, 5, 10, 17, 26, ?", o:["35","36","37","38"], a:2},
+    {q:"A man walks 5 km East, then 3 km South, then 5 km West. How far is he from his starting point?", o:["3 km","5 km","8 km","13 km"], a:0},
+    {q:"Which word logically follows: Seed, Sapling, Tree, ?", o:["Forest","Fruit","Wood","Branch"], a:2},
+    {q:"If all roses are flowers and some flowers fade quickly, can we conclude all roses fade quickly?", o:["Yes","No","Maybe","Cannot be determined"], a:1},
+    {q:"Find the next letter pair: AB, DE, GH, JK, ?", o:["LM","MN","NO","KL"], a:1},
+    {q:"In a family, A's son is B. B's sister is C. C is the daughter of D. How is A related to D?", o:["Husband or Wife","Father only","Brother","Cousin"], a:0},
+    {q:"Find the odd one: 121, 144, 169, 200", o:["121","144","169","200"], a:3},
+    {q:"A is facing North. He turns 90° clockwise, then 180°. Which direction is he facing now?", o:["North","South","East","West"], a:3}
+  ],
+  'English': [
+    {q:"Choose the correctly spelled word.", o:["Recieve","Receive","Receeve","Receve"], a:1},
+    {q:"Find the synonym of 'Ephemeral'.", o:["Permanent","Eternal","Transient","Solid"], a:2},
+    {q:"Find the antonym of 'Benevolent'.", o:["Kind","Malevolent","Generous","Caring"], a:1},
+    {q:"Fill in the blank: She has been working here ___ 2019.", o:["for","since","from","by"], a:1},
+    {q:"Identify the error: 'Each of the students have submitted their assignment.'", o:["Each of","have submitted","their","No error"], a:1},
+    {q:"Choose the correct passive voice: 'She writes a letter.'", o:["A letter is written by her.","A letter was written by her.","A letter writes by her.","A letter has written by her."], a:0},
+    {q:"Find the correctly punctuated sentence.", o:["Where are you going.","Where are you going?","Where, are you going?","where are you going?"], a:1},
+    {q:"Choose the meaning of the idiom 'Bite the bullet'.", o:["Avoid a problem","Face a difficult situation bravely","Eat quickly","Get angry"], a:1},
+    {q:"Choose the correct one-word substitution for 'A person who loves books'.", o:["Bibliophile","Philanthropist","Bibliography","Linguist"], a:0},
+    {q:"Select the correctly spelled word.", o:["Occassion","Ocassion","Occasion","Occasoin"], a:2},
+    {q:"Find the synonym of 'Candid'.", o:["Frank","Secretive","Dishonest","Confused"], a:0},
+    {q:"Find the antonym of 'Abundant'.", o:["Plentiful","Scarce","Excess","Generous"], a:1},
+    {q:"Fill in the blank: He insisted ___ paying the bill.", o:["on","for","at","with"], a:0},
+    {q:"Identify the error: 'Neither of the answers are correct.'", o:["Neither of","the answers","are correct","No error"], a:2},
+    {q:"Choose the correct active voice: 'The cake was baked by her.'", o:["She bakes the cake.","She baked the cake.","She is baking the cake.","She had baked the cake."], a:1},
+    {q:"Choose the meaning of the idiom 'Once in a blue moon'.", o:["Very often","Rarely","Every month","At night"], a:1},
+    {q:"Find the one-word substitution for 'One who can speak two languages'.", o:["Bilingual","Polyglot","Linguist","Translator"], a:0},
+    {q:"Select the correctly spelled word.", o:["Maintainance","Maintenance","Maintenence","Maintainence"], a:1},
+    {q:"Find the synonym of 'Diligent'.", o:["Lazy","Hardworking","Careless","Slow"], a:1},
+    {q:"Find the antonym of 'Optimistic'.", o:["Hopeful","Pessimistic","Cheerful","Confident"], a:1},
+    {q:"Fill in the blank: The committee ___ yet to decide.", o:["is","are","were","have"], a:0},
+    {q:"Identify the error: 'She don't like coffee.'", o:["She","don't like","coffee","No error"], a:1},
+    {q:"Choose the correct passive voice: 'They are building a bridge.'", o:["A bridge is being built by them.","A bridge was built by them.","A bridge is built by them.","A bridge has been built by them."], a:0},
+    {q:"Choose the meaning of the idiom 'Spill the beans'.", o:["Cook food","Reveal a secret","Waste money","Make a mistake"], a:1},
+    {q:"Find the one-word substitution for 'A place where birds are kept'.", o:["Aviary","Apiary","Aquarium","Zoo"], a:0},
+    {q:"Select the correctly spelled word.", o:["Embarrass","Embarass","Embarras","Emberrass"], a:0},
+    {q:"Find the synonym of 'Meticulous'.", o:["Careless","Careful","Quick","Lazy"], a:1},
+    {q:"Find the antonym of 'Generous'.", o:["Kind","Stingy","Charitable","Helpful"], a:1},
+    {q:"Fill in the blank: I look forward ___ hearing from you.", o:["to","for","at","with"], a:0},
+    {q:"Identify the error: 'He is one of the best player in the team.'", o:["He is","one of the","best player","in the team"], a:2},
+    {q:"Choose the correct active voice: 'The letter has been written by him.'", o:["He has written the letter.","He writes the letter.","He had written the letter.","He was writing the letter."], a:0},
+    {q:"Choose the meaning of the idiom 'Burn the midnight oil'.", o:["Waste time","Work or study late at night","Start a fire","Sleep early"], a:1},
+    {q:"Find the one-word substitution for 'A person who does not believe in God'.", o:["Atheist","Agnostic","Pagan","Theist"], a:0},
+    {q:"Select the correctly spelled word.", o:["Privilege","Priviledge","Privelege","Priviege"], a:0},
+    {q:"Find the synonym of 'Concise'.", o:["Lengthy","Brief","Detailed","Vague"], a:1},
+    {q:"Find the antonym of 'Reluctant'.", o:["Hesitant","Willing","Unwilling","Doubtful"], a:1},
+    {q:"Fill in the blank: She is good ___ mathematics.", o:["at","in","with","on"], a:0},
+    {q:"Identify the error: 'Between you and I, this is a secret.'", o:["Between","you and I","this is","a secret"], a:1},
+    {q:"Choose the correct passive voice: 'Open the door.'", o:["The door is opened.","Let the door be opened.","The door was opened.","The door has been opened."], a:1},
+    {q:"Choose the meaning of the idiom 'A blessing in disguise'.", o:["A curse","Something good that initially seemed bad","A hidden gift","A surprise party"], a:1}
+  ],
+  'GK / GS': [
+    {q:"Who was the first President of India?", o:["Jawaharlal Nehru","Dr. Rajendra Prasad","Sardar Patel","Dr. Zakir Husain"], a:1},
+    {q:"Which is the largest planet in our solar system?", o:["Earth","Saturn","Jupiter","Neptune"], a:2},
+    {q:"The Reserve Bank of India was established in which year?", o:["1935","1947","1950","1930"], a:0},
+    {q:"Which article of the Indian Constitution deals with the Right to Equality?", o:["Article 14","Article 21","Article 19","Article 32"], a:0},
+    {q:"Which river is known as the 'Sorrow of Bihar'?", o:["Ganga","Kosi","Yamuna","Son"], a:1},
+    {q:"Who is known as the Father of the Indian Constitution?", o:["Mahatma Gandhi","Dr. B.R. Ambedkar","Jawaharlal Nehru","Sardar Patel"], a:1},
+    {q:"Which Five Year Plan focused on the Green Revolution?", o:["1st","3rd","4th","2nd"], a:1},
+    {q:"What is the currency of Japan?", o:["Won","Yuan","Yen","Ringgit"], a:2},
+    {q:"Which Indian state has the longest coastline?", o:["Tamil Nadu","Andhra Pradesh","Gujarat","Kerala"], a:2},
+    {q:"The Battle of Plassey was fought in which year?", o:["1757","1764","1857","1761"], a:0},
+    {q:"Who wrote the Indian National Anthem?", o:["Bankim Chandra Chatterjee","Rabindranath Tagore","Sarojini Naidu","Muhammad Iqbal"], a:1},
+    {q:"Which is the smallest state in India by area?", o:["Sikkim","Tripura","Goa","Manipur"], a:2},
+    {q:"The Tropic of Cancer passes through how many Indian states?", o:["6","7","8","9"], a:1},
+    {q:"Who was the first woman Prime Minister of India?", o:["Sonia Gandhi","Indira Gandhi","Pratibha Patil","Sushma Swaraj"], a:1},
+    {q:"Which gas is most abundant in the Earth's atmosphere?", o:["Oxygen","Carbon Dioxide","Nitrogen","Hydrogen"], a:2},
+    {q:"The Sun Temple at Konark is located in which state?", o:["Tamil Nadu","Odisha","Karnataka","Gujarat"], a:1},
+    {q:"Who founded the Mughal Empire in India?", o:["Akbar","Babur","Humayun","Shah Jahan"], a:1},
+    {q:"Which vitamin is produced in the human body when exposed to sunlight?", o:["Vitamin A","Vitamin C","Vitamin D","Vitamin K"], a:2},
+    {q:"What is the capital of Australia?", o:["Sydney","Melbourne","Canberra","Perth"], a:2},
+    {q:"Which Indian classical dance form originated in Tamil Nadu?", o:["Kathak","Bharatanatyam","Odissi","Kuchipudi"], a:1},
+    {q:"The headquarters of the United Nations is located in which city?", o:["Geneva","Paris","New York","London"], a:2},
+    {q:"Who is credited with the discovery of the law of gravity?", o:["Albert Einstein","Isaac Newton","Galileo Galilei","Nikola Tesla"], a:1},
+    {q:"Which is the longest river in India?", o:["Yamuna","Godavari","Ganga","Brahmaputra"], a:2},
+    {q:"The Quit India Movement was launched in which year?", o:["1940","1942","1945","1939"], a:1},
+    {q:"Which organ in the human body produces insulin?", o:["Liver","Kidney","Pancreas","Heart"], a:2},
+    {q:"The 'Sangam' literature is associated with which ancient Indian region?", o:["Magadha","Tamilakam","Vidarbha","Avanti"], a:1},
+    {q:"Who was the Mongol-Turkic founder of the Mughal dynasty in India known for his memoir 'Baburnama'?", o:["Akbar","Babur","Aurangzeb","Jahangir"], a:1},
+    {q:"Which Indian city is known as the 'Pink City'?", o:["Udaipur","Jodhpur","Jaipur","Bikaner"], a:2},
+    {q:"The Panchayati Raj system was constitutionally established by which amendment?", o:["42nd Amendment","61st Amendment","73rd Amendment","74th Amendment"], a:2},
+    {q:"Which Indian scientist is known for the 'Raman Effect'?", o:["Homi Bhabha","C.V. Raman","S. Chandrasekhar","Vikram Sarabhai"], a:1},
+    {q:"Which language has the most native speakers in India?", o:["Hindi","Bengali","Tamil","Marathi"], a:0},
+    {q:"Which body of the United Nations is responsible for international peace and security?", o:["General Assembly","Security Council","Economic and Social Council","Secretariat"], a:1},
+    {q:"The Jallianwala Bagh massacre took place in which year?", o:["1919","1920","1857","1942"], a:0},
+    {q:"Which Indian mountain range separates India from Nepal and Tibet?", o:["Western Ghats","Eastern Ghats","Himalayas","Aravalli"], a:2},
+    {q:"What is the chemical symbol for Gold?", o:["Go","Gd","Au","Ag"], a:2},
+    {q:"Who composed the music for the Indian national song 'Vande Mataram'?", o:["Rabindranath Tagore","Bankim Chandra Chatterjee","Hemant Kumar","Lata Mangeshkar"], a:0},
+    {q:"Which Indian state is the largest producer of tea?", o:["Kerala","West Bengal","Assam","Tamil Nadu"], a:2},
+    {q:"India's first satellite, launched in 1975, was named after which scientist?", o:["Aryabhata","Bhaskara","Rohini","Chandrayaan"], a:0},
+    {q:"The Constitution of India was adopted on which date?", o:["26 January 1950","26 November 1949","15 August 1947","26 January 1949"], a:1},
+    {q:"Which is the largest desert in the world?", o:["Thar Desert","Gobi Desert","Sahara Desert","Arabian Desert"], a:2}
+  ]
+};
+
+const QUOTES = [
+  "The exam tests preparation. The job tests character. You already have the second one.",
+  "Discipline is choosing between what you want now and what you want most.",
+  "Small daily progress beats occasional big effort, every single time.",
+  "You are not behind. You are exactly where your effort has placed you — and that's moving forward.",
+  "Consistency is the quiet decision to keep going when no one's watching."
+];
+
+// ---------- STORAGE ----------
+const STORE_KEY = 'sunshine_cgl_prep_v1';
+
+function loadData(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return {
+    logs: [],          // {date, hours, topic, notes}
+    quizScores: [],     // {date, section, score, total}
+    topicStats: {},     // topic -> {correct, total}
+    lastNoteDate: null,
+    lastNoteIndex: -1,
+    importedQuestions: { 'Quant': [], 'Reasoning': [], 'English': [], 'GK / GS': [] }
+  };
+}
+function saveData(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+let state = loadData();
+if(!state.importedQuestions){
+  state.importedQuestions = { 'Quant': [], 'Reasoning': [], 'English': [], 'GK / GS': [] };
+}
+
+function todayStr(){
+  return new Date().toISOString().slice(0,10);
+}
+
+// ---------- COUNTDOWN ----------
+function renderCountdown(){
+  const now = new Date();
+  const diffMs = EXAM_DATE - now;
+  const days = Math.ceil(diffMs / (1000*60*60*24));
+  document.getElementById('countdownNum').textContent = days > 0 ? days : '🎯';
+  document.getElementById('countdownLabel').textContent = days > 0 ? 'days to exam (est.)' : 'exam window is here';
+}
+
+// ---------- HORIZON / GOAL PROGRESS ----------
+function todaysLoggedHours(){
+  const today = todayStr();
+  return state.logs.filter(l => l.date === today).reduce((sum,l) => sum + l.hours, 0);
+}
+
+function renderHorizon(){
+  const logged = todaysLoggedHours();
+  const pct = Math.min(100, Math.round((logged / DAILY_GOAL_HOURS) * 100));
+  document.getElementById('goalHoursText').textContent = DAILY_GOAL_HOURS + ' hrs';
+  document.getElementById('loggedHoursText').textContent = logged.toFixed(1) + ' hrs';
+  document.getElementById('goalPct').textContent = pct + '%';
+
+  // move sun along an arc: left 6% -> 88%, bottom 8% -> 62%
+  const left = 6 + (pct/100) * 82;
+  const bottom = 8 + Math.sin((pct/100) * Math.PI) * 70;
+  const sunEl = document.getElementById('sunEl');
+  sunEl.style.left = left + '%';
+  sunEl.style.bottom = bottom + '%';
+
+  // unlock note when goal hit today
+  if(pct >= 100){
+    unlockTodaysNote();
+  } else {
+    document.getElementById('noteBanner').classList.remove('show');
+  }
+}
+
+function unlockTodaysNote(){
+  const today = todayStr();
+  const banner = document.getElementById('noteBanner');
+  let idx;
+  if(state.lastNoteDate === today && state.lastNoteIndex >= 0){
+    idx = state.lastNoteIndex;
+  } else {
+    idx = Math.floor(Math.random() * NOTES_FROM_HIM.length);
+    state.lastNoteDate = today;
+    state.lastNoteIndex = idx;
+    saveData();
+  }
+  document.getElementById('noteText').textContent = NOTES_FROM_HIM[idx];
+  banner.classList.add('show');
+}
+
+// ---------- STREAK ----------
+function calcStreak(){
+  const datesWithLog = new Set(state.logs.filter(l => l.hours > 0).map(l => l.date));
+  let streak = 0;
+  let cursor = new Date();
+  // if nothing logged today yet, start checking from yesterday so streak doesn't drop to 0 mid-day
+  if(!datesWithLog.has(todayStr())){
+    cursor.setDate(cursor.getDate()-1);
+  }
+  while(true){
+    const ds = cursor.toISOString().slice(0,10);
+    if(datesWithLog.has(ds)){
+      streak++;
+      cursor.setDate(cursor.getDate()-1);
+    } else break;
+  }
+  return streak;
+}
+
+// ---------- DASHBOARD ----------
+function renderDashboard(){
+  document.getElementById('streakNum').textContent = calcStreak();
+  const totalHours = state.logs.reduce((s,l)=>s+l.hours,0);
+  document.getElementById('totalHoursNum').textContent = totalHours.toFixed(1);
+
+  if(state.quizScores.length){
+    const avgPct = state.quizScores.reduce((s,q)=> s + (q.score/q.total*100), 0) / state.quizScores.length;
+    document.getElementById('avgScoreNum').textContent = Math.round(avgPct)+'%';
+  } else {
+    document.getElementById('avgScoreNum').textContent = '--';
+  }
+
+  // topic strength
+  const topicList = document.getElementById('topicList');
+  const entries = Object.entries(state.topicStats);
+  if(entries.length === 0){
+    topicList.innerHTML = '<div class="topic-item"><span class="topic-name" style="color:var(--ink-soft);">Take a quiz to see section strength here.</span></div>';
+  } else {
+    entries.sort((a,b) => (a[1].correct/a[1].total) - (b[1].correct/b[1].total));
+    topicList.innerHTML = entries.map(([topic, stat]) => {
+      const pct = Math.round((stat.correct/stat.total)*100);
+      const weak = pct < 50;
+      return `<div class="topic-item ${weak?'weak':''}">
+        <span class="topic-name">${topic}</span>
+        <div class="topic-bar-wrap"><div class="topic-bar" style="width:${pct}%;"></div></div>
+        <span class="topic-pct">${pct}%</span>
+      </div>`;
+    }).join('');
+  }
+
+  // recent activity
+  const activityList = document.getElementById('activityList');
+  const recentLogs = [...state.logs].slice(-5).reverse();
+  const recentQuizzes = [...state.quizScores].slice(-3).reverse();
+  const combined = [];
+  recentLogs.forEach(l => combined.push({type:'log', date:l.date, text:`Studied ${l.hours}h — ${l.topic}${l.notes?': '+l.notes:''}`}));
+  recentQuizzes.forEach(q => combined.push({type:'quiz', date:q.date, text:`Quiz: ${q.section} — ${q.score}/${q.total}`}));
+  combined.sort((a,b) => b.date.localeCompare(a.date));
+
+  if(combined.length === 0){
+    activityList.innerHTML = '<div class="topic-item"><span class="topic-name" style="color:var(--ink-soft);">Nothing logged yet — start with today\'s study log.</span></div>';
+  } else {
+    activityList.innerHTML = combined.slice(0,6).map(item => `
+      <div class="topic-item">
+        <span class="topic-name">${item.text}</span>
+        <span class="topic-pct" style="color:var(--ink-soft);font-weight:500;">${item.date.slice(5)}</span>
+      </div>`).join('');
+  }
+}
+
+// ---------- TABS ----------
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-'+tab.dataset.tab).classList.add('active');
+  });
+});
+
+// ---------- LOG STUDY ----------
+function populateTopicSelect(){
+  const sel = document.getElementById('logTopic');
+  sel.innerHTML = '';
+  SECTIONS.forEach(sec => {
+    const group = document.createElement('optgroup');
+    group.label = sec;
+    TOPICS[sec].forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = t; opt.textContent = t;
+      group.appendChild(opt);
+    });
+    sel.appendChild(group);
+  });
+}
+
+document.getElementById('saveLogBtn').addEventListener('click', () => {
+  const hours = parseFloat(document.getElementById('logHours').value);
+  const topic = document.getElementById('logTopic').value;
+  const notes = document.getElementById('logNotes').value.trim();
+  if(!hours || hours <= 0){
+    alert('Enter how many hours you studied today.');
+    return;
+  }
+  state.logs.push({date: todayStr(), hours, topic, notes});
+  saveData();
+  document.getElementById('logHours').value = '';
+  document.getElementById('logNotes').value = '';
+  renderAll();
+  // jump to dashboard so she sees the update
+  document.querySelector('.tab[data-tab="dashboard"]').click();
+});
+
+// ---------- QUIZ ----------
+let quizState = null;
+let selectedSection = SECTIONS[0];
+let selectedCount = 5;
+
+function renderSectionChips(){
+  const wrap = document.getElementById('sectionChips');
+  wrap.innerHTML = SECTIONS.map((s,i) => `<button class="chip ${i===0?'selected':''}" data-section="${s}">${s}</button>`).join('');
+  wrap.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      wrap.querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));
+      chip.classList.add('selected');
+      selectedSection = chip.dataset.section;
+    });
+  });
+}
+
+function populateImportSection(){
+  const sel = document.getElementById('importSection');
+  sel.innerHTML = SECTIONS.map(s => `<option value="${s}">${s}</option>`).join('');
+}
+
+// Parses lines like: Question text | Opt A | Opt B | Opt C | Opt D | A
+function parseImportedLines(raw){
+  const lines = raw.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+  const parsed = [];
+  const errors = [];
+  lines.forEach((line, idx) => {
+    const parts = line.split('|').map(p => p.trim());
+    if(parts.length !== 6){
+      errors.push(`Line ${idx+1}: expected 6 parts separated by "|", found ${parts.length}.`);
+      return;
+    }
+    const [qText, optA, optB, optC, optD, correctLetter] = parts;
+    const letterMap = {A:0, B:1, C:2, D:3};
+    const correctIdx = letterMap[correctLetter.toUpperCase()];
+    if(correctIdx === undefined){
+      errors.push(`Line ${idx+1}: correct answer must be A, B, C, or D (got "${correctLetter}").`);
+      return;
+    }
+    if(!qText || !optA || !optB || !optC || !optD){
+      errors.push(`Line ${idx+1}: one or more fields are empty.`);
+      return;
+    }
+    parsed.push({ q: qText, o: [optA, optB, optC, optD], a: correctIdx });
+  });
+  return { parsed, errors };
+}
+
+document.getElementById('importBtn').addEventListener('click', () => {
+  const section = document.getElementById('importSection').value;
+  const raw = document.getElementById('importTextarea').value;
+  const statusEl = document.getElementById('importStatus');
+
+  if(!raw.trim()){
+    statusEl.textContent = 'Paste at least one question first.';
+    statusEl.style.color = 'var(--sunrise)';
+    return;
+  }
+
+  const { parsed, errors } = parseImportedLines(raw);
+
+  if(parsed.length > 0){
+    if(!state.importedQuestions[section]) state.importedQuestions[section] = [];
+    state.importedQuestions[section] = state.importedQuestions[section].concat(parsed);
+    saveData();
+    document.getElementById('importTextarea').value = '';
+  }
+
+  if(errors.length === 0){
+    statusEl.textContent = `Added ${parsed.length} question${parsed.length===1?'':'s'} to ${section}.`;
+    statusEl.style.color = 'var(--green)';
+  } else {
+    statusEl.innerHTML = `Added ${parsed.length} question${parsed.length===1?'':'s'}. ${errors.length} line(s) skipped — check format.`;
+    statusEl.style.color = 'var(--sunrise)';
+    console.warn('Import errors:', errors);
+  }
+});
+
+document.querySelectorAll('#countChips .chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('#countChips .chip').forEach(c=>c.classList.remove('selected'));
+    chip.classList.add('selected');
+    selectedCount = chip.dataset.count === 'all' ? 'all' : parseInt(chip.dataset.count);
+  });
+});
+
+function getQuestionPool(section){
+  const builtIn = QUIZ_BANK[section] || [];
+  const imported = (state.importedQuestions && state.importedQuestions[section]) || [];
+  return builtIn.concat(imported);
+}
+
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+document.getElementById('startQuizBtn').addEventListener('click', () => {
+  const pool = shuffle(getQuestionPool(selectedSection));
+  const count = selectedCount === 'all' ? pool.length : Math.min(selectedCount, pool.length);
+  if(count === 0){
+    alert('No questions available in this section yet.');
+    return;
+  }
+  quizState = {
+    section: selectedSection,
+    questions: pool.slice(0, count),
+    current: 0,
+    correctCount: 0,
+    selectedOption: null,
+    startTime: Date.now(),
+    timerInterval: null
+  };
+  document.getElementById('quizSetup').style.display = 'none';
+  document.getElementById('quizResult').classList.remove('show');
+  document.getElementById('quizActive').classList.add('show');
+  startQuizTimer();
+  renderQuestion();
+});
+
+function startQuizTimer(){
+  clearInterval(quizState.timerInterval);
+  quizState.timerInterval = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - quizState.startTime)/1000);
+    const m = String(Math.floor(elapsed/60)).padStart(2,'0');
+    const s = String(elapsed%60).padStart(2,'0');
+    document.getElementById('quizTimer').textContent = `${m}:${s}`;
+  }, 1000);
+}
+
+function renderQuestion(){
+  const q = quizState.questions[quizState.current];
+  document.getElementById('quizProgress').textContent = `Question ${quizState.current+1} of ${quizState.questions.length}`;
+  document.getElementById('questionText').textContent = q.q;
+  quizState.selectedOption = null;
+  const wrap = document.getElementById('optionsWrap');
+  wrap.innerHTML = q.o.map((opt,i) => `<button class="option" data-idx="${i}">${opt}</button>`).join('');
+  wrap.querySelectorAll('.option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if(quizState.selectedOption !== null) return; // lock after first pick
+      const idx = parseInt(btn.dataset.idx);
+      quizState.selectedOption = idx;
+      wrap.querySelectorAll('.option').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      // reveal correctness
+      wrap.querySelectorAll('.option').forEach(b => {
+        const bi = parseInt(b.dataset.idx);
+        if(bi === q.a) b.classList.add('correct');
+        else if(bi === idx) b.classList.add('incorrect');
+      });
+      if(idx === q.a) quizState.correctCount++;
+      recordTopicStat(quizState.section, idx === q.a);
+    });
+  });
+}
+
+function recordTopicStat(section, correct){
+  if(!state.topicStats[section]) state.topicStats[section] = {correct:0, total:0};
+  state.topicStats[section].total++;
+  if(correct) state.topicStats[section].correct++;
+  saveData();
+}
+
+document.getElementById('nextQuestionBtn').addEventListener('click', () => {
+  if(quizState.current < quizState.questions.length - 1){
+    quizState.current++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+});
+
+document.getElementById('quitQuizBtn').addEventListener('click', () => {
+  clearInterval(quizState.timerInterval);
+  document.getElementById('quizActive').classList.remove('show');
+  document.getElementById('quizSetup').style.display = 'flex';
+});
+
+function finishQuiz(){
+  clearInterval(quizState.timerInterval);
+  const total = quizState.questions.length;
+  const score = quizState.correctCount;
+  state.quizScores.push({date: todayStr(), section: quizState.section, score, total});
+  saveData();
+
+  document.getElementById('quizActive').classList.remove('show');
+  document.getElementById('finalScore').textContent = `${score}/${total}`;
+  const pct = Math.round((score/total)*100);
+  let msg = '';
+  if(pct >= 80) msg = "Excellent work! That section is looking strong.";
+  else if(pct >= 50) msg = "Solid attempt — a bit more practice on the misses and you've got this.";
+  else msg = "This section needs more attention, but every attempt sharpens you. Try again.";
+  document.getElementById('resultMsg').textContent = msg;
+  document.getElementById('quizResult').classList.add('show');
+  renderAll();
+}
+
+document.getElementById('retryQuizBtn').addEventListener('click', () => {
+  document.getElementById('quizResult').classList.remove('show');
+  document.getElementById('quizSetup').style.display = 'flex';
+});
+
+// ---------- TIMER ----------
+let timerState = {
+  totalSeconds: 25*60,
+  remaining: 25*60,
+  running: false,
+  interval: null,
+  mode: 'FOCUS'
+};
+
+function renderTimerDisplay(){
+  const m = String(Math.floor(timerState.remaining/60)).padStart(2,'0');
+  const s = String(timerState.remaining%60).padStart(2,'0');
+  document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+  document.getElementById('timerModeLabel').textContent = timerState.mode;
+  const prog = ((timerState.totalSeconds - timerState.remaining)/timerState.totalSeconds)*100;
+  document.getElementById('timerCircle').style.setProperty('--prog', prog);
+}
+
+document.querySelectorAll('#timerPresets .chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('#timerPresets .chip').forEach(c=>c.classList.remove('selected'));
+    chip.classList.add('selected');
+    const mins = parseInt(chip.dataset.mins);
+    pauseTimer();
+    timerState.totalSeconds = mins*60;
+    timerState.remaining = mins*60;
+    timerState.mode = mins <= 10 ? 'BREAK' : 'FOCUS';
+    renderTimerDisplay();
+  });
+});
+
+document.getElementById('timerStartBtn').addEventListener('click', () => {
+  if(timerState.running){
+    pauseTimer();
+  } else {
+    timerState.running = true;
+    document.getElementById('timerStartBtn').textContent = 'Pause';
+    timerState.interval = setInterval(() => {
+      timerState.remaining--;
+      renderTimerDisplay();
+      if(timerState.remaining <= 0){
+        clearInterval(timerState.interval);
+        timerState.running = false;
+        document.getElementById('timerStartBtn').textContent = 'Start';
+        if(timerState.mode === 'FOCUS'){
+          // auto-log the focus session as study hours
+          const hrs = timerState.totalSeconds/3600;
+          state.logs.push({date: todayStr(), hours: Math.round(hrs*100)/100, topic: 'Focus session', notes: 'Auto-logged from Focus Timer'});
+          saveData();
+          renderAll();
+        }
+        alert(timerState.mode === 'FOCUS' ? "Focus session complete! Great work. Time logged automatically." : "Break's over — back to it, sunshine.");
+      }
+    }, 1000);
+  }
+});
+
+function pauseTimer(){
+  clearInterval(timerState.interval);
+  timerState.running = false;
+  document.getElementById('timerStartBtn').textContent = 'Start';
+}
+
+document.getElementById('timerResetBtn').addEventListener('click', () => {
+  pauseTimer();
+  timerState.remaining = timerState.totalSeconds;
+  renderTimerDisplay();
+});
+
+// ---------- QUOTE STRIP ----------
+function renderQuote(){
+  const idx = new Date().getDate() % QUOTES.length;
+  document.getElementById('quoteStrip').textContent = `"${QUOTES[idx]}"`;
+}
+
+// ---------- INIT ----------
+function renderAll(){
+  renderCountdown();
+  renderHorizon();
+  renderDashboard();
+}
+
+populateTopicSelect();
+populateImportSection();
+renderSectionChips();
+renderTimerDisplay();
+renderQuote();
+renderAll();
+
+// keep countdown fresh
+setInterval(renderCountdown, 60000);
+
+</script>
+ <script>
+        // vercel website analytics
+        window.va =
+            window.va ||
+            function () {
+                (window.vaq = window.vaq || []).push(arguments);
+            };
+    </script>
+
+    <!-- Loads the tracker from your own domain -->
+    <script defer src="/_vercel/insights/script.js"></script>
+    </script>
+</body>
+</html>
